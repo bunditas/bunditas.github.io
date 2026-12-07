@@ -1603,6 +1603,84 @@ footer h2{line-height:1.6}
   #case .v1-links .v1-cta{order:5;margin-top:0;padding-top:0}
 }
 @media (max-width:560px){#case .v1-cta .btn{width:100%;text-align:center}}
+
+/* ---------- Angebot auf der Startseite: drei Wege ---------- */
+/* Der Abschnitt ist nicht mehr dunkel, sondern butterweiss: die dunklen
+   Situationsfelder sollen die Aufmerksamkeit tragen, nicht der Hintergrund. */
+#angebot{background:var(--butterw);color:var(--nacht);position:relative;
+  border-top:1px solid #e6dcb4;border-bottom:1px solid #e6dcb4}
+#angebot .glyph{position:absolute;right:-250px;top:-250px;width:700px;height:auto;
+  opacity:.05;color:var(--terra);transform:rotate(170deg)}
+#angebot .wrap{position:relative;z-index:1}
+/* Terra auf Butterweiss ergibt nur 3.84:1, der dunklere Ton 4.81:1. */
+#angebot .kicker{color:#9C4F27}
+#angebot h2{color:var(--nacht);max-width:16ch}
+#angebot .sub{color:var(--nacht-2)}
+/* Ein Raster fuer alle drei Wege: so liegen Frage, Mitte und Abschluss
+   spaltenuebergreifend auf einer Linie, auch bei verschieden langem Text. */
+#angebot .wege{margin-top:46px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:24px;row-gap:0}
+#angebot .wege>div{display:flex;flex-direction:column;gap:10px;position:relative;
+  padding:24px 26px 28px}
+#angebot .wege>:nth-child(-n+3){grid-column:1}
+#angebot .wege>:nth-child(n+4):nth-child(-n+6){grid-column:2}
+#angebot .wege>:nth-child(n+7){grid-column:3}
+#angebot .wege>:nth-child(3n+1){grid-row:1}
+#angebot .wege>:nth-child(3n+2){grid-row:2}
+#angebot .wege>:nth-child(3n+3){grid-row:3}
+#angebot .weg-k{font-size:0.6875rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+#angebot .weg-frage{background:var(--nacht);color:var(--butterw);border-radius:22px 22px 0 0;
+  min-height:148px}
+#angebot .weg-frage .weg-k{color:var(--butter)}
+#angebot .weg-q{font-size:1.375rem;line-height:1.3;font-weight:800;letter-spacing:-.015em}
+#angebot .weg-mitte{background:var(--white);border-left:1px solid var(--line);
+  border-right:1px solid var(--line);padding-top:34px}
+#angebot .weg-mitte .weg-k{color:var(--terra)}
+#angebot .weg-los{background:var(--butter);border-radius:0 0 22px 22px;padding-top:34px}
+#angebot .weg-los p{font-size:0.9375rem;line-height:1.55;color:var(--nacht-2);font-weight:600}
+#angebot .weg-los .btn{margin-top:auto;align-self:flex-start;background:var(--nacht);
+  color:var(--butterw);padding:12px 22px}
+#angebot .weg-los .btn:hover{background:var(--terra);color:#fff}
+/* Die Spitze fuehrt von einem Feld ins naechste. */
+#angebot .weg-frage::after,#angebot .weg-mitte::after{content:"";position:absolute;left:34px;
+  bottom:-15px;width:0;height:0;border-left:16px solid transparent;
+  border-right:16px solid transparent;z-index:2}
+#angebot .weg-frage::after{border-top:16px solid var(--nacht)}
+#angebot .weg-mitte::after{border-top:16px solid var(--white)}
+#angebot .weg-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+/* Punkte wie in den Kacheln von Eva und Maja: 5px, Nacht, 16px Einzug. */
+#angebot .weg-l li{font-size:1rem;font-weight:700;line-height:1.35;display:flex;gap:11px;
+  align-items:baseline}
+#angebot .weg-l li::before{content:"";flex:0 0 5px;height:5px;border-radius:50%;
+  background:var(--nacht);transform:translateY(-3px)}
+#angebot .weg-l-leicht li{font-weight:400}
+/* Ein Eintrag ohne Verweis sieht aus wie die Punkte der anderen Spalten. */
+#angebot .weg-l li.leicht{font-weight:400}
+/* Der Unterstrich liegt als Rahmen unter dem ganzen Verweis: text-decoration
+   wuerde am Abstand zum Pfeil abreissen. */
+#angebot .weg-l a{color:var(--nacht);text-decoration:none;display:inline-flex;gap:9px;
+  align-items:baseline;border-bottom:2px solid transparent;padding-bottom:2px;
+  transition:border-color .15s}
+#angebot .weg-l a::after{content:"→";color:var(--nacht);font-weight:800}
+#angebot .weg-l a:hover,#angebot .weg-l a:focus-visible{border-bottom-color:var(--nacht)}
+@media (max-width:900px){
+  #angebot .wege{grid-template-columns:1fr}
+  #angebot .wege>div{grid-column:1!important;grid-row:auto!important}
+  #angebot .wege>:nth-child(3n+3){margin-bottom:30px}
+  #angebot .wege>:last-child{margin-bottom:0}
+  #angebot h2{max-width:none}
+}
+@media (max-width:560px){#angebot .weg-los .btn{width:100%;text-align:center}}
+
+/* ---------- Aktive Unterseite in der Hauptnavigation ---------- */
+/* Auf den Unterseiten wird nicht durch Abschnitte gescrollt, dort traegt
+   "Angebot" den Marker fest ueber aria-current="page". */
+.navmenu a[aria-current="page"]{opacity:1;font-weight:700;
+  background:linear-gradient(transparent 62%,var(--butter) 62%);padding:0 3px}
+@media (max-width:940px){
+  .navmenu a[aria-current="page"]{background:none;padding:0.875rem 0;
+    box-shadow:inset 0 -3px 0 var(--butter)}
+}
 </style>
 <meta content="#2C2E45" name="theme-color"/><meta content="strict-origin-when-cross-origin" name="referrer"/><script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -1782,43 +1860,11 @@ footer h2{line-height:1.6}
 <p class="schritt-text" data-t="HOME.PRINZIP.SCHRITT.3.TEXT">Ein gangbarer Weg mit konkreten Schritten, nicht nur eine theoretische Liste von Befunden.</p>
 </li>
 </ol>
-</div></section><section class="dark" id="angebot"><div class="glyphwrap"><svg aria-hidden="true" class="glyph" viewbox="0 0 774 900" xmlns="http://www.w3.org/2000/svg"><path d="M340.5,897.4C272.8,891.1 211.6,870.6 162.0,837.7C110.8,803.7 66.5,749.5 37.4,685.1C31.8,672.8 22.9,649.5 20.5,641.0C19.7,638.5 18.2,633.1 17.0,629.0C-3.8,557.3 -4.6,477.9 14.7,413.0C24.2,380.9 41.3,346.7 54.3,333.7C69.6,318.4 94.1,315.8 112.5,327.5C126.7,336.5 134.2,350.4 134.2,367.5C134.2,378.5 132.2,384.7 125.1,395.8C83.6,460.5 86.0,574.9 130.8,661.0C164.5,725.8 210.2,766.4 273.2,787.4C293.5,794.2 317.2,799.7 333.5,801.5C336.8,801.8 340.4,802.3 341.5,802.6C346.6,803.8 381.7,804.6 397.2,803.9C508.7,798.8 600.9,742.9 646.1,653.0C688.1,569.5 689.4,470.6 649.3,406.7L646.3,401.9L644.1,411.2C635.0,448.3 616.3,484.3 592.0,511.8C561.4,546.5 516.3,572.8 472.3,581.9C437.6,589.0 394.2,585.9 363.0,574.0C360.0,572.8 355.8,571.2 353.7,570.5C333.6,563.0 306.7,545.1 290.2,528.0C254.4,491.2 239.0,423.8 253.5,368.0C269.0,308.1 313.7,256.5 370.0,233.5C401.1,220.8 424.8,216.6 464.5,216.6C499.5,216.6 519.3,219.3 550.2,228.3C558.8,230.8 562.0,231.4 562.0,230.4C562.0,227.6 555.6,211.9 549.6,199.9C514.6,130.3 451.0,90.3 384.6,96.0C345.8,99.3 308.1,115.2 267.6,145.3C261.3,150.0 254.4,154.8 252.3,155.8C220.9,171.9 183.5,148.6 183.9,113.2C184.1,95.6 190.7,84.9 210.6,69.9C297.0,4.6 387.7,-14.8 474.5,13.5C579.5,47.8 660.2,158.6 667.6,278.4L668.2,289.3L686.4,307.4C717.5,338.4 737.4,367.7 751.9,404.3C791.3,503.4 774.5,633.3 709.5,731.5C654.8,814.2 568.5,870.7 466.0,890.8C427.3,898.4 378.6,901.0 340.5,897.4Z M449.6,490.5C460.6,488.5 470.2,485.3 481.0,479.7C517.9,460.8 542.3,432.8 556.3,393.3C562.3,376.4 570.9,340.3 569.5,338.0C568.3,336.1 545.2,325.9 533.0,322.0C482.7,305.7 433.9,306.4 399.2,323.9C375.2,336.0 353.8,362.3 345.9,389.5C342.4,401.3 342.4,427.0 345.8,438.0C353.4,461.9 367.0,475.9 392.3,485.4C408.9,491.6 431.4,493.6 449.6,490.5Z" fill="currentColor" fill-rule="evenodd"></path></svg></div><div class="wrap">
-<div class="kicker">Unser Angebot</div>
-<h2>Klarheit statt Chaos: messbare Ergebnisse in wenigen Tagen.</h2>
-<p class="sub">Schmerzen dulden keine monatelangen Vorlaufzeiten. Wir starten schnell und liefern Ergebnisse in fix definierten Zeiträumen – Beratung mit Ablaufdatum. Mit euch arbeiten immer wir beide, Eva und Maja, mit jahrelanger Erfahrung aus der Praxis.</p>
-<div class="angebote">
-
-<article class="karte karte-haupt">
-<div class="k-body">
-<span class="pill-rolle">Der bunditas. Startpunkt</span>
-<h3>bunditas. Scan</h3>
-<p class="k-claim">In fünf Projekttagen aufzeigen, wo ihr steht und wie ihr ans Ziel kommt.</p>
-<div class="elemente"><details class="el"><summary><span class="el-t">Eure Ausgangslage</span><span class="el-s">Ihr kennt mindestens einen dieser Momente.</span><span class="el-m"><span class="m-auf">Mehr</span><span class="m-zu">Weniger</span></span></summary><ul class="ml"><li>Es reibt zwischen Teams, an Schnittstellen oder irgendwo, wo ihr es noch nicht genau verorten könnt.</li><li>Ihr habt ein Bauchgefühl und wollt wissen, ob es stimmt, bevor ihr entscheidet.</li><li>Euch fehlt die Richtung. Ihr wollt wissen, wohin es geht, und eine Richtung, die alle mittragen.</li></ul></details><details class="el"><summary><span class="el-t">Unser Versprechen</span><span class="el-s">Ihr erhaltet eine datenbasierte, priorisierte Entscheidungsgrundlage.</span><span class="el-m"><span class="m-auf">Mehr</span><span class="m-zu">Weniger</span></span></summary><ul class="ml"><li><b>Executive Summary:</b> eigenständiger Bericht mit priorisierten strategischen Stoßrichtungen</li><li><b>Impact Map:</b> die Hebel eingeordnet nach Aufwand und Nutzen</li><li><b>Roadmap:</b> konkreter Fahrplan mit Action Items</li></ul></details><details class="el"><summary><span class="el-t">Unser Setup</span><span class="el-s">Wir verbinden Zahlen mit Menschen.</span><span class="el-m"><span class="m-auf">Mehr</span><span class="m-zu">Weniger</span></span></summary><ul class="ml"><li>Analyse eurer internen Daten und Strukturen</li><li>Tiefeninterviews mit euren Schlüsselpersonen</li><li>Fragebögen zum Status quo, um die Thesen zu verifizieren</li><li>Executive Reveal-Workshop mit eurer Führungsrunde</li></ul></details><div class="el el-commit">
-<span class="el-t">Euer Commitment und Investment</span>
-<p class="preis"><span class="preis-zahl"><span class="hl">9.625 €</span></span><span class="preis-note">Basis-Scan exkl. USt.</span></p>
-<ul class="ml ml-zwei">
-<li>Zugang zu euren Daten</li>
-<li>Transparente Einblicke und euer Vertrauen</li>
-<li>Zeit eurer Schlüsselpersonen für die Interviews</li>
-</ul>
-</div></div>
-<p class="k-cta"><a class="btn btn-butter" data-umami-event="scan-anfragen" href="mailto:hallo@bunditas.at?subject=bunditas.%20Scan%20Anfrage">bunditas. Scan anfragen</a></p>
-</div><div class="followup">
-<details class="el fu-el"><summary><span class="fu-pill">Optional</span><span class="fu-h">Und nach dem Scan? bunditas. Follow-up</span><span class="el-m"><span class="m-auf">Mehr</span><span class="m-zu">Weniger</span></span></summary><div class="fu-inhalt"><span class="el-t">Beratung mit Ablaufdatum</span><p class="fu-text">Unser Ziel ist, dass ihr uns schnellstmöglich nicht mehr braucht. Bis dorthin begleiten wir euch für einen klar definierten Zeitraum als strategische Sparringpartnerinnen.</p><ul class="ml"><li>Strategisches Sparring für eure Führungsrunde, in fix vereinbarter Taktung</li><li>Begleitung bei der Umsetzung der Roadmap aus dem Scan</li><li>Ziel, Umfang und Enddatum stehen vorab fest</li></ul></div></details>
-</div>
-</article>
-
-<article class="karte karte-neben">
-<div class="k-body">
-<span class="pill-rolle pill-grau">Für spezifische Engpässe</span>
-<h3>Fokus-Formate</h3>
-<p class="k-claim">Individuell gestaltet, auf eure Bedürfnisse abgestimmt.</p>
-<div class="elemente"><div class="el"><span class="el-t">Eure Ausgangslage</span><span class="el-s">Ihr wisst, woran es hapert, und braucht Begleitung oder den Austausch mit einer neutralen Person.</span></div><div class="el"><span class="el-t">Unser Versprechen</span><span class="el-s">Ihr bekommt eine neutrale Einordnung von uns als Sparringpartnerinnen, und wir setzen mit um.</span></div><div class="el"><span class="el-t">Unser Setup</span><span class="el-s">Wir definieren Ziel und Rahmen vorab. Ob moderierter Workshop, fokussierte Impuls-Session oder die Lösung eines akuten Schnittstellen-Konflikts: Das Format passt sich eurem Engpass an.</span></div></div>
-<p class="k-cta"><a class="btn btn-rand" data-umami-event="format-anfragen" href="mailto:hallo@bunditas.at?subject=Fokus-Format%20mit%20bunditas.">Fokus-Format anfragen</a></p>
-</div>
-</article>
-
-</div>
+</div></section><section id="angebot"><div class="glyphwrap"><svg aria-hidden="true" class="glyph" viewbox="0 0 774 900" xmlns="http://www.w3.org/2000/svg"><path d="M340.5,897.4C272.8,891.1 211.6,870.6 162.0,837.7C110.8,803.7 66.5,749.5 37.4,685.1C31.8,672.8 22.9,649.5 20.5,641.0C19.7,638.5 18.2,633.1 17.0,629.0C-3.8,557.3 -4.6,477.9 14.7,413.0C24.2,380.9 41.3,346.7 54.3,333.7C69.6,318.4 94.1,315.8 112.5,327.5C126.7,336.5 134.2,350.4 134.2,367.5C134.2,378.5 132.2,384.7 125.1,395.8C83.6,460.5 86.0,574.9 130.8,661.0C164.5,725.8 210.2,766.4 273.2,787.4C293.5,794.2 317.2,799.7 333.5,801.5C336.8,801.8 340.4,802.3 341.5,802.6C346.6,803.8 381.7,804.6 397.2,803.9C508.7,798.8 600.9,742.9 646.1,653.0C688.1,569.5 689.4,470.6 649.3,406.7L646.3,401.9L644.1,411.2C635.0,448.3 616.3,484.3 592.0,511.8C561.4,546.5 516.3,572.8 472.3,581.9C437.6,589.0 394.2,585.9 363.0,574.0C360.0,572.8 355.8,571.2 353.7,570.5C333.6,563.0 306.7,545.1 290.2,528.0C254.4,491.2 239.0,423.8 253.5,368.0C269.0,308.1 313.7,256.5 370.0,233.5C401.1,220.8 424.8,216.6 464.5,216.6C499.5,216.6 519.3,219.3 550.2,228.3C558.8,230.8 562.0,231.4 562.0,230.4C562.0,227.6 555.6,211.9 549.6,199.9C514.6,130.3 451.0,90.3 384.6,96.0C345.8,99.3 308.1,115.2 267.6,145.3C261.3,150.0 254.4,154.8 252.3,155.8C220.9,171.9 183.5,148.6 183.9,113.2C184.1,95.6 190.7,84.9 210.6,69.9C297.0,4.6 387.7,-14.8 474.5,13.5C579.5,47.8 660.2,158.6 667.6,278.4L668.2,289.3L686.4,307.4C717.5,338.4 737.4,367.7 751.9,404.3C791.3,503.4 774.5,633.3 709.5,731.5C654.8,814.2 568.5,870.7 466.0,890.8C427.3,898.4 378.6,901.0 340.5,897.4Z M449.6,490.5C460.6,488.5 470.2,485.3 481.0,479.7C517.9,460.8 542.3,432.8 556.3,393.3C562.3,376.4 570.9,340.3 569.5,338.0C568.3,336.1 545.2,325.9 533.0,322.0C482.7,305.7 433.9,306.4 399.2,323.9C375.2,336.0 353.8,362.3 345.9,389.5C342.4,401.3 342.4,427.0 345.8,438.0C353.4,461.9 367.0,475.9 392.3,485.4C408.9,491.6 431.4,493.6 449.6,490.5Z" fill="currentColor" fill-rule="evenodd"></path></svg></div><div class="wrap">
+<div class="kicker" data-t="HOME.ANGEBOT.KICKER">Unser Angebot</div>
+<h2 data-t="HOME.ANGEBOT.H2">So bringen wir euch weiter.</h2>
+<p class="sub" data-t="HOME.ANGEBOT.SUB"><span class="hl">Je nachdem, wo ihr gerade steht:</span> Wir starten schnell und liefern Ergebnisse in klar definierten Zeiträumen, Beratung mit Ablaufdatum. Mit euch arbeiten immer wir beide, Eva und Maja, mit jahrelanger Erfahrung aus der Praxis.</p>
+<div class="wege"><div class="weg-frage"><span class="weg-k" data-t="HOME.ANGEBOT.W1.K">Eure Situation</span><p class="weg-q" data-t="HOME.ANGEBOT.W1.Q">„Es hakt, aber wir wissen nicht, wo.“</p></div><div class="weg-mitte"><span class="weg-k" data-t="HOME.ANGEBOT.W1.MK">Unsere Lösungen</span><ul class="weg-l"><li><a href="angebot.html">bunditas. Scan</a></li><li class="leicht">bunditas. Scan KI-Fokus</li></ul></div><div class="weg-los"><p data-t="HOME.ANGEBOT.W1.S">In fünf Projekttagen zeigen wir, wo ihr steht und wie ihr ans Ziel kommt.</p><a class="btn" data-t="HOME.ANGEBOT.W1.CTA" data-umami-event="angebot-scan" href="mailto:hallo@bunditas.at?subject=bunditas.%20Scan%20Anfrage">Scan anfragen →</a></div><div class="weg-frage"><span class="weg-k" data-t="HOME.ANGEBOT.W2.K">Eure Situation</span><p class="weg-q" data-t="HOME.ANGEBOT.W2.Q">„Wir kennen unser Thema, kommen aber nicht weiter.“</p></div><div class="weg-mitte"><span class="weg-k" data-t="HOME.ANGEBOT.W2.MK">Unsere Themen</span><ul class="weg-l weg-l-leicht"><li>Strategie &amp; Ziele</li><li>Produkt &amp; Angebot</li><li>Vertrieb &amp; Wachstum</li><li>Prozesse &amp; Organisation</li><li>Zusammenarbeit &amp; KI</li></ul></div><div class="weg-los"><p data-t="HOME.ANGEBOT.W2.S">In individuellen Formaten lösen wir gemeinsam eure konkrete Herausforderung.</p><a class="btn" data-t="HOME.ANGEBOT.W2.CTA" data-umami-event="angebot-formate" href="mailto:hallo@bunditas.at?subject=Fokus-Format%20mit%20bunditas.">Format anfragen →</a></div><div class="weg-frage"><span class="weg-k" data-t="HOME.ANGEBOT.W3.K">Eure Situation</span><p class="weg-q" data-t="HOME.ANGEBOT.W3.Q">„Unserem Team fehlt das Wissen für den nächsten Schritt.“</p></div><div class="weg-mitte"><span class="weg-k" data-t="HOME.ANGEBOT.W3.MK">Unsere Methoden</span><ul class="weg-l weg-l-leicht"><li>Impulsvorträge</li><li>Teamtrainings</li><li>Begleitung &amp; Sparring</li></ul></div><div class="weg-los"><p data-t="HOME.ANGEBOT.W3.S">Im direkten Austausch bringen wir unser Know-how aus jahrelanger Praxis in euer Team.</p><a class="btn" data-t="HOME.ANGEBOT.W3.CTA" data-umami-event="angebot-austausch" href="mailto:hallo@bunditas.at?subject=Austausch%20mit%20bunditas.">Austausch anfragen →</a></div></div>
 </div></section><section class="alt" id="case"><div class="wrap">
 <div class="kicker" data-t="HOME.CASE.KICKER">Aus der Praxis</div>
 <div class="v1-grid">
